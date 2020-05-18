@@ -97,3 +97,13 @@ else if( opcion == 'B' || opcion == 'b'){
 		}
 ```
 
+Por ultimo, si el jugador no desea ninguna de las anteriores opciones, se le ofrecerá la opción de salir del juego.
+
+```
+else if ( opcion == 'C' || opcion == 'c'){
+			printf("°Nos vemos pronto!\n");
+			return 0;
+			}
+```
+
+Este proceso será repetido para ambos jugadores.
