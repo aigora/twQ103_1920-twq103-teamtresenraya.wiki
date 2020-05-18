@@ -35,5 +35,65 @@ struct jugadores {
 	char matricula[10]; };
 ```
 
+Creamos un fichero con nuestros datos guardados que serán utilizados para iniciar sesión. El fichero está estructurado de tal manera que cada usuario está en una linea apareciendo el nombre, primer apellido, segundo apellido y el numero de matrícula separados por un espacios.
+
+Abrimos el fichero en modo lectura, que será utilizado posteriormente.
+`pfichero = fopen("UsuariosTresEnRaya.txt","r");`
+
+Pasamos los datos del fichero al vector de estructuras.
+```
+while(fscanf(pfichero, "%s %s %s %d", jugadores[contador].nombre, jugadores[contador].apellido, jugadores[contador].apellido2, &jugadores[contador].matricula) != EOF){
+      	//printf("%s %s %s %d\n", jugadores[contador].nombre, jugadores[contador].apellido, jugadores[contador].apellido2, jugadores[contador].matricula);
+      	contador++;
+      	njugadores++;
+	  }
+```
+
+Cuando damos la opción de iniciar sesión, pedimos el número de matricula y mediante un strcmp, el programa busca si este número coincide con alguno guardado en el vector de estructuras. Si es así, se iniciaría sesión para ese jugador.
+
+```
+if( opcion == 'A'|| opcion == 'a') {
+    		printf("Bienvenido de nuevo, identifiquese para iniciar sesion Jugador 1\n");
+    		printf("Introduzca su numero de matricula\n");
+    		fflush(stdin);
+    		scanf("%d", &buscamatricula);
+    	
+    		for(i=1; i<=njugadores; i++){
+    			if(strcmp(jugadores[i].matricula, buscamatricula) == 0){
+    				printf("Bienvenido %s %s %s.\nUsted es el Jugador 1\n", jugadores[i].nombre, jugadores[i].apellido, jugadores[i].apellido2);
+    				jugador1=i;
+    				break;
+				}
+			}
+		}
+```
+
+Para registrarse abrimos el fichero en modo 'a' lo que nos permitirá añadir los datos del jugador al fichero ya creado.
+Una vez registrado, la próxima vez que juegue podrá iniciar sesión con su número de matrícula.
+
+```
+else if( opcion == 'B' || opcion == 'b'){
+			pfichero=fopen("UsuariosTresEnRaya.txt", "a");
+			printf("Bienvenido al tres en raya, para poder jugar registrate\nSeras el jugador 1\n");
+			printf("Introduzca su nombre\n");
+			fflush(stdin);
+			scanf("%s", &jugadores[njugadores+1].nombre);
+			fprintf(pfichero, "\n%s ", jugadores[njugadores+1].nombre);
+			printf("Introduzca su primer apellido\n");
+			fflush(stdin);
+			scanf("%s", &jugadores[njugadores+1].apellido);
+			fprintf(pfichero, "%s ", jugadores[njugadores+1].apellido);
+			printf("Introduzca su segundo apellido\n");
+			fflush(stdin);
+			scanf("%s", &jugadores[njugadores+1].apellido2);
+			fprintf(pfichero, "%s ", jugadores[njugadores+1].apellido2);
+			printf("Introduzca su numero de matricula\n");
+			fflush(stdin);
+			scanf("%s", &jugadores[njugadores+1].matricula);
+			fprintf(pfichero, "%s", jugadores[njugadores+1].matricula);
+			njugadores=njugadores+1;
+			jugador1=njugadores;
+			printf("øPreparado para jugar? Buena suerte %s %s %s\n",jugadores[jugador1].nombre, jugadores[jugador1].apellido, jugadores[jugador1].apellido2);
+		}
 ```
 
