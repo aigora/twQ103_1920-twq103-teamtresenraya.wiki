@@ -15,6 +15,7 @@ Para este trabajo, hemos utilizado:
 -Y otras fucionalidades como el `goto`, `system("cls")` y `system("pause")`.
 
 Ahora vamos a explicar la aplicación de cada una de ellas.
+Dentro de todas las fuciones encontramos un `char tab[3][3]`, que es la matriz donde se escribirá el tablero.
 
 ```
 void primera (char tab[3][3]); // Esta función establece el tablero vacío donde no hay ninguna ficha colocada.
@@ -26,13 +27,13 @@ int ganadordeljuego (char tab[3][3]); // Determina quien gana el juego. Es de ti
 Creamos un vector de estructuras donde se va a guardar el nombre y apellidos del jugador y su matricula.
 Esto sirve para el registro, inicio de sesión y para guardar los datos del fichero.
 De esta manera llamaremos a los jugadores por su nombre para una mayor cercanía. 
-'''
+```
 struct jugadores {
 	char nombre[50];
 	char apellido[50];
 	char apellido2[50];
 	char matricula[10]; };
-'''
+```
 
-'''
+```
 
