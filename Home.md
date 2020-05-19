@@ -46,6 +46,8 @@ struct jugadores {
 
 Creamos un fichero con nuestros datos guardados que serán utilizados para iniciar sesión. El fichero está estructurado de tal manera que cada usuario está en una linea apareciendo el nombre, primer apellido, segundo apellido y el numero de matrícula separados por un espacios.
 
+![](https://github.com/aigora/twQ103_1920-twq103-teamtresenraya/blob/master/trabajo/1.PNG)
+
 Abrimos el fichero en modo lectura, que será utilizado posteriormente.
 `pfichero = fopen("UsuariosTresEnRaya.txt","r");`
 
@@ -77,6 +79,8 @@ if( opcion == 'A'|| opcion == 'a') {
 		}
 ```
 
+![](https://github.com/aigora/twQ103_1920-twq103-teamtresenraya/blob/master/trabajo/2.PNG)
+
 Para registrarse abrimos el fichero en modo 'a' lo que nos permitirá añadir los datos del jugador al fichero ya creado.
 Una vez registrado, la próxima vez que juegue podrá iniciar sesión con su número de matrícula.
 
@@ -105,6 +109,8 @@ else if( opcion == 'B' || opcion == 'b'){
 			printf("øPreparado para jugar? Buena suerte %s %s %s\n",jugadores[jugador1].nombre, jugadores[jugador1].apellido, jugadores[jugador1].apellido2);
 		}
 ```
+
+![](https://github.com/aigora/twQ103_1920-twq103-teamtresenraya/blob/master/trabajo/3.PNG)
 
 Por ultimo, si el jugador no desea ninguna de las anteriores opciones, se le ofrecerá la opción de salir del juego.
 
@@ -182,6 +188,9 @@ jugardenuevo:
 	system("pause");
 	return 0;
 ```
+
+![](https://github.com/aigora/twQ103_1920-twq103-teamtresenraya/blob/master/trabajo/4.PNG)
+![](https://github.com/aigora/twQ103_1920-twq103-teamtresenraya/blob/master/trabajo/5.PNG)
 
 Vamos a comenzar a explicar brevemente cada una de las funciones.
 Comenzaremos con la `void primera` que abre el tablero y asigna un número del 1 al 9 a cada casilla de la matriz tab, para ello utilizamos 2 bucles.
@@ -279,3 +288,6 @@ int ganadordeljuego (char tab[3][3]){
 	}
 ```
 Esto servirá para la casilla 1, 5 y 9.
+
+![](https://github.com/aigora/twQ103_1920-twq103-teamtresenraya/blob/master/trabajo/6.PNG)
+![](https://github.com/aigora/twQ103_1920-twq103-teamtresenraya/blob/master/trabajo/7.PNG)
