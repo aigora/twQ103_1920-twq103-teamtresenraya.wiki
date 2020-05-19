@@ -106,4 +106,119 @@ else if ( opcion == 'C' || opcion == 'c'){
 			}
 ```
 
-Este proceso será repetido para ambos jugadores.
+Este proceso se repetirá para ambos jugadores.
+
+
+Ahora empezamos con el juego.
+
+La parte del juego que se encuentra dentro del main, utiliza las funciones que posteriormente serán explicadas.
+La funcionalidad es para dar el nombre del jugador cuando gana o empata, pero esto se podría haber hecho dentro de otra función.
+De esta manera podemos decir que el desarrollo del juego se mete dentro del do-while y en el se elige el orden en el que juegan y se muestra el resultado de la partida. 
+También se da la opción de volver a jugar sin depender del resultado mediante un goto que te lleva al comienzo del juego. Así los jugadores podrán volver a jugar sin tener que volver a iniciar sesión.
+Dentro de esas lineas se encuentra el desarrollo del juego.
+
+```
+jugardenuevo:
+		
+	e=0;
+	primera(tab);
+
+
+
+	do{
+		system("cls");
+		tablero(tab);
+		if(e%2==0){
+			jugador_a(tab);
+		}
+		else{
+			jugador_b(tab);
+		}
+		g=ganadordeljuego(tab);
+		
+		if(g==0){
+			printf("\n\nENHORABUENA %s... HAS GANADO!!\n\n",jugadores[jugador1].nombre);
+			printf("øQuieren volver a jugar? Presionar 'J' para volver a jugar y cualquier otra tecla para salir\n");
+			fflush(stdin);
+			scanf("%c",&option);
+			if(option=='J'||option=='j'){
+				goto jugardenuevo;
+			}
+		}
+		else if(g==1){
+			printf("\n\nENHORABUENA %s... HAS GANADO!!\n\n",jugadores[jugador2].nombre);
+			printf("øQuieren volver a jugar? Presionar 'J' para volver a jugar y cualquier otra tecla para salir\n");
+			fflush(stdin);
+			scanf("%c",&option);
+			if(option=='J'||option=='j'){
+				goto jugardenuevo;
+			}
+		}
+		else if(g==2&&e>=8){
+			printf("\n\nOH, NO... EMPATE!! ø%s, %s, quereis jugar de nuevo?\n\n",jugadores[jugador1].nombre,jugadores[jugador2].nombre);
+			printf("øQuieren volver a jugar? Presionar 'J' para volver a jugar y cualquier otra tecla para salir\n");
+			fflush(stdin);
+			scanf("%c",&option);
+			if(option=='J'||option=='j'){
+				goto jugardenuevo;
+			}
+			else{
+				break;
+			}
+		}
+		e++;
+	}while(e<=8&&g==2);
+
+	
+	system("pause");
+	return 0;
+```
+
+Vamos a comenzar a explicar brevemente cada una de las funciones.
+Comenzaremos con la `void primera` que abre el tablero y asigna un número del 1 al 9 a cada casilla de la matriz tab, para ello utilizamos 2 bucles.
+
+```
+void primera (char tab[3][3]){	
+	int i,j;
+	char aux;
+	
+	aux='1';
+	
+	for(i=0;i<3;i++){
+		for(j=0;j<3;j++){
+			tab[i][j]= aux++;
+		}
+	}
+}
+```
+
+Las funciones `void jugador_a` y `void jugador_b`, sirven para colocar la ficha de cada jugador. Una vez que el jugador elija un número asignado a la casilla correspondiente, lo que hace este bucle es comprobar si esa casilla está ocupada.
+Si está ocupada se le volverá a pedir que asigne otro número y si no, se colocara la ficha.
+
+```
+void jugador_a (char tab[3][3]){
+	char ficha;
+	int i,j,k;
+	
+	do{
+		do{
+			printf("Jugador 1, coloca tu ficha:\n");
+			fflush(stdin);
+			scanf("%c",&ficha);
+		}while(ficha<'1'||ficha>'9');
+		
+		k=0;
+		
+		switch(ficha){
+			case '1':{
+				i=0;
+				j=0;
+				if(tab[i][j]=='X' ||tab[i][j]=='O'){
+					k=1;
+					printf("\nOCUPADO, PRUEBA EN OTRO LUGAR\n");
+				}
+				break;
+			}
+```
+
+Esto continua hasta `case '9'`.
