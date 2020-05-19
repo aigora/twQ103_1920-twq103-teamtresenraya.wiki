@@ -3,7 +3,7 @@ Al abrir el programa se van a encontrar tres opciones: la primera es el inicio d
 Una vez se han hecho los procedimientos para reconocer a los jugadores, dará comienzo el juego, para colocar la ficha deberán presionar el número correspondiente a la casilla deseada y pulsar enter. Cada vez que se acabe una partida, independientemente del resultado, presionando la tecla 'j' del teclado podrán volver a jugar sin tener que volver a los procedimientos iniciales.
 
 
-
+![](https://github.com/aigora/twQ103_1920-twq103-teamtresenraya/blob/master/diagramadeflujo.png)
 
 
 "El objetivo de este trabajo es que dos jugadores se registren para poder jugar al tres en raya entre ellos. Si empatan el juego se repetirá hasta que uno gane."
