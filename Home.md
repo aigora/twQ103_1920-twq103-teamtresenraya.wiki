@@ -222,3 +222,51 @@ void jugador_a (char tab[3][3]){
 ```
 
 Esto continua hasta `case '9'`.
+
+Utilizamos la función `void tablero` para construir el tablero donde se jugará.
+
+```
+void tablero (char tab[3][3]){
+	int i,j;
+	
+	for(i=0;i<3;i++){
+		for(j=0;j<3;j++){
+			if (j<2){
+				printf(" %c |",tab[i][j]);
+			}
+			else{
+				printf(" %c ",tab[i][j]);
+			}
+		 }
+		 if(i<2){
+		 	printf("\n-----------\n");
+		 }
+	}
+	printf("\n\n\n");
+}
+```
+
+Por ultimo tenemos la función `int ganadordeljuego`. Esta función es un int ya que guarda un número dependiendo del resultado.
+Lo que hace esta función es asignar el ganador del juego. Sabemos que en la diagonal '1' '5' '9', están todas las combinaciones que hay para ganar. Por lo tanto, a cada número de esa diagonal se le asignan todas las combinaciones posibles que hay para ganar. Una vez reconoce que se ha conseguido un tres en raya, comprueba si es del jugador 1 o del jugador 2. Dependiendo del resultado, guarda los números 0, 1 o 2. 
+
+```
+int ganadordeljuego (char tab[3][3]){
+	if(tab[0][0]=='X'||tab[0][0]=='O'){
+		if(tab[0][0]==tab[0][1]&&tab[0][0]==tab[0][2]){
+			if(tab[0][0]=='X'){
+				return 0;//gana 1
+			}
+			else if(tab[0][0]=='O'){
+				return 1;//gana 2
+			}	
+		}
+		if(tab[0][0]==tab[1][0]&&tab[0][0]==tab[2][0]){
+			if(tab[0][0]=='X'){
+				return 0;//gana 1
+			}
+			else if(tab[0][0]=='O'){
+				return 1;
+		}
+	}
+```
+
