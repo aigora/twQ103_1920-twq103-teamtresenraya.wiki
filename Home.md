@@ -1,4 +1,7 @@
-Welcome to the twQ103_1920-twq103-teamtresenraya wiki!
+Al abrir el programa se van a encontrar tres opciones: la primera es el inicio de sesión, si son ustedes usuarios registrados, introduciendo su numero de matricula de la UPM podrán comenzar a jugar; a ambos se os dará la opción tanto de iniciar sesión como de registraros. Para poder uno registrarse debe introducir, segun el programa le va indicando, su nombre, apellidos y número de matrícula de la UPM. Una vez estén ya registrados, iniciando sesión podrán jugar todas la veces que quieran. Siempre tendrán la opción de salir del juego.
+
+Una vez se han hecho los procedimientos para reconocer a los jugadores, dará comienzo el juego, para colocar la ficha deberán presionar el número correspondiente a la casilla deseada y pulsar enter. Cada vez que se acabe una partida, independientemente del resultado, presionando la tecla 'j' del teclado podrán volver a jugar sin tener que volver a los procedimientos iniciales.
+
 
 "El objetivo de este trabajo es que dos jugadores se registren para poder jugar al tres en raya entre ellos. Si empatan el juego se repetirá hasta que uno gane."
 
