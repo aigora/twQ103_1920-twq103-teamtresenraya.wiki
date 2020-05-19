@@ -269,4 +269,4 @@ int ganadordeljuego (char tab[3][3]){
 		}
 	}
 ```
-
+Esto servirá para la casilla 1, 5 y 9.
